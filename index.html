@@ -18,9 +18,9 @@
 <meta name="twitter:description" content="Tes lives et podcasts transformés en clips viraux. Tu nous diras merci.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://klipagencyy-collab.github.io/klip-site/og-image.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0E0E10">
 </head>
 <body>
@@ -52,6 +52,8 @@ h2 { font: 400 clamp(30px, 4.6vw, 52px)/1.04 var(--display); letter-spacing: -.0
 h3 { font: 800 19px/1.25 var(--body); }
 p { margin: 0; }
 .hl { color: var(--y); }
+::selection { background: var(--y); color: var(--ink); }
+input, textarea { caret-color: var(--y); }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--y); padding: 8px 14px; border: 1px solid rgba(255,225,77,.3); border-radius: 999px; background: rgba(255,225,77,.06); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 800 15px/1 var(--body); padding: 15px 22px; border-radius: 999px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
 .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--y); outline-offset: 3px; }
@@ -261,7 +263,8 @@ input[type=range] { width: 100%; accent-color: var(--y); }
 .bf { border-radius: var(--r); border: 1px solid rgba(255,225,77,.35); background: linear-gradient(180deg, rgba(255,225,77,.10), rgba(255,225,77,.03)); padding: 24px; margin-bottom: 16px; }
 .bf h3 { font: 400 clamp(22px, 3vw, 30px)/1.15 var(--display); margin: 10px 0 6px; text-wrap: balance; }
 .bf > p { color: var(--muted); margin: 0 0 16px; max-width: 62ch; }
-.packs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pack.first { border-color: rgba(255,225,77,.45); background: rgba(255,225,77,.05); }
 .pack { border-radius: 16px; background: var(--panel); border: 1px solid var(--line); padding: 16px 14px; text-align: center; min-width: 0; }
 .pack .n { color: var(--muted); font-weight: 700; font-size: 14px; }
 .pack b { display: block; font: 400 clamp(24px, 3vw, 32px)/1.1 var(--display); color: var(--y); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
@@ -386,7 +389,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Agence de clipping</span>
       <h1>Tes lives deviennent des <span class="hl">clips viraux</span>.</h1>
       <p class="lead">Tes meilleurs moments, découpés en clips TikTok, Reels et Shorts. Sous-titrés, prêts à poster.</p>
       <div class="doors">
@@ -451,7 +453,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section id="pourquoi" aria-labelledby="t-why">
   <div class="wrap">
     <div class="head c">
-      <span class="eyebrow">Pourquoi Klip</span>
       <h2 id="t-why">Ton meilleur moment de live mérite d'être vu <span class="hl">partout</span>.</h2>
       <p>Un live est vu une fois. Un clip tourne pendant des mois.</p>
     </div>
@@ -478,7 +479,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="show" id="clipping" aria-labelledby="t-show">
   <div class="wrap">
     <div class="head c">
-      <span class="eyebrow">Clipping</span>
       <h2 id="t-show">Un live de 3 heures devient <span class="hl">des dizaines de clips</span>.</h2>
     </div>
     <div class="showgrid">
@@ -501,14 +501,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="door" id="simulateur" aria-labelledby="t-sim">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Simulateurs</p>
       <h2 id="t-sim">Fais le calcul <span class="hl">en 10 secondes</span>.</h2>
       <p>Nos vrais tarifs, sans promesse de vues.</p>
     </div>
     <div class="bf" id="bf">
-      <p class="eyebrow" id="bf-tag">Packs</p>
-      <h3 id="bf-title">2 € le clip, et moins cher avec le volume.</h3>
-      <p id="bf-txt">Monté, sous-titré, prêt à poster. Plus tu prends de clips, plus le prix par clip baisse.</p>
+      <h3 id="bf-title">2 € le clip. Un pack dès 20 €.</h3>
+      <p id="bf-txt">Monté, sous-titré, prêt à poster. Commence petit avec 10 clips, et le prix par clip baisse quand tu en prends plus.</p>
       <div class="packs" id="packs"></div>
       <p class="fine" style="margin:14px 0 0">1 clip test offert avant de t'engager. Prix TTC, TVA non applicable (art. 293 B du CGI).</p>
     </div>
@@ -536,7 +534,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="door" id="comparatif" aria-labelledby="t-cmp">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Clipping ou pub ?</p>
       <h2 id="t-cmp">La pub s'arrête quand tu arrêtes de payer. <span class="hl">Un clip continue.</span></h2>
     </div>
     <div class="tblwrap"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Pub payante</th><th scope="col">Clipping Klip</th></tr></thead><tbody>
@@ -552,7 +549,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="door" id="createurs" aria-labelledby="t-crea">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Coin créateurs</p>
       <h2 id="t-crea">Tu fais le contenu long. <span class="hl">On fait les shorts.</span></h2>
       <p>Tu continues tes lives. On en fait des clips qui ramènent des abonnés.</p>
       <p><strong>Aucun minimum d'abonnés.</strong> Même à 0, c'est le bon moment.</p>
@@ -561,7 +557,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 
     <ol class="steps">
       <li><h3>Candidature</h3><p>Tu remplis le formulaire.</p></li>
-      <li><h3>Clips test</h3><p>1 clip offert pour valider le style.</p></li>
+      <li><h3>Clip test</h3><p>1 clip offert pour valider le style.</p></li>
       <li><h3>Contrat</h3><p>Un pack de clips par mois.</p></li>
       <li><h3>Clips et stats</h3><p>Tes clips chaque semaine, un bilan chaque mois.</p></li>
     </ol>
@@ -583,7 +579,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 
     <div class="apply">
       <aside>
-        <h3>Rejoins la liste d'attente</h3>
+        <h3>Demande ton clip test offert</h3>
         <p>Petite ou grande chaîne, tout le monde peut candidater. Réponse sous 24 h.</p>
       </aside>
       <form id="form-crea" data-kind="Créateur" novalidate>
@@ -611,7 +607,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="door" id="clippeurs" aria-labelledby="t-clip">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Coin clippeurs</p>
       <h2 id="t-clip">Tu sais monter ? <span class="hl">Fais-toi payer à chaque clip.</span></h2>
       <p>On fournit les rushs. Tu montes. Chaque clip validé est payé.</p>
     </div>
@@ -667,7 +662,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 <section class="door" id="faq" aria-labelledby="t-faq">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Questions fréquentes</p>
       <h2 id="t-faq">Ce que les créateurs nous demandent</h2>
     </div>
     <div class="faq">
@@ -688,7 +682,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
 </main>
 <section class="final" aria-labelledby="t-final">
   <div class="wrap">
-    <span class="eyebrow">Candidature en 2 minutes</span>
     <h2 id="t-final">Prêt à mettre tes lives <span class="hl">partout</span> ?</h2>
     <p>Créateur ou clippeur, on te répond sous 24 h.</p>
     <div class="doors"><a class="btn btn-solid" href="#createurs">Je suis créateur <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#clippeurs">Je suis clippeur</a></div>
@@ -764,9 +757,9 @@ var GFORMS = {
   function base(n) { return n < 100 ? 2 : Math.max(1.70, Math.round((2 - 0.05 * (Math.floor(n / 100) - 1)) * 100) / 100); }
   function price(n) { return base(n); }
   var packs = $('packs');
-  [50, 100, 200, 500].forEach(function (n) {
-    var d = document.createElement('div'); d.className = 'pack';
-    d.innerHTML = '<span class="n">Pack ' + n + ' clips</span><b>' + eur(n * base(n)) + '</b><span class="u">' + eur(base(n)) + ' le clip</span>';
+  [10, 25, 50, 100, 200, 500].forEach(function (n) {
+    var d = document.createElement('div'); d.className = 'pack' + (n === 10 ? ' first' : '');
+    d.innerHTML = '<span class="n">' + (n === 10 ? 'Pour essayer · ' : '') + n + ' clips</span><b>' + eur(n * base(n)) + '</b><span class="u">' + eur(base(n)) + ' le clip</span>';
     packs.appendChild(d);
   });
   function crea() { var h = +$('s-hours').value, r = +$('s-rate').value, n = h * r, p = price(n);
