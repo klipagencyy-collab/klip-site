@@ -67,7 +67,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .login .pitch h1 .hl { display: inline-block; background: linear-gradient(180deg, transparent 62%, rgba(255,225,77,.22) 62%); }
 .login .pitch .lead { color: var(--muted); font-size: 18px; max-width: 46ch; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.logo b { font: 400 25px/1 var(--display); letter-spacing: -.03em; }
+.logo b { font: 400 30px/1 var(--display); letter-spacing: -.03em; }
+.logo b { position: relative; display: inline-block; color: transparent; }
+.logo b::before, .logo b::after { content: 'klip'; position: absolute; left: 0; top: 0; color: var(--text, #fff); }
+.logo b::before { clip-path: polygon(-5% -20%, 105% -20%, 105% 38%, -5% 62%); }
+.logo b::after { clip-path: polygon(-5% 69%, 105% 45%, 105% 140%, -5% 140%); transform: translate(.06em, .03em); }
 .logo small { display: block; font: 800 8px/1 var(--body); letter-spacing: .32em; color: var(--y); margin-top: 3px; }
 .card { position: relative; border-radius: 28px; padding: clamp(24px, 3vw, 40px); background: linear-gradient(180deg, rgba(30,30,38,.85), rgba(16,16,22,.85)); border: 1px solid var(--line2); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 30px 80px rgba(0,0,0,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .card h2 { font: 400 30px/1.05 var(--display); letter-spacing: -.02em; }
@@ -309,7 +313,6 @@ footer { margin: 80px 0 30px; color: var(--dim); font-size: 13px; text-align: ce
 <main id="vLogin" class="wrap login" hidden>
   <div class="pitch">
     <a class="logo" href="../" aria-label="Klip Agency, accueil">
-      <svg width="20" height="34" viewBox="0 0 72 124" aria-hidden="true"><rect x="5" y="5" width="62" height="114" rx="14" fill="none" stroke="currentColor" stroke-width="10"/><path d="M28 46 L50 62 L28 78 Z" fill="#FFE14D" stroke="#FFE14D" stroke-width="6" stroke-linejoin="round"/></svg>
       <span><b>klip</b><small>AGENCY</small></span>
     </a>
     <h1>Tes clips.<br>Tes vues.<br><span class="hl">En direct.</span></h1>
@@ -348,7 +351,6 @@ footer { margin: 80px 0 30px; color: var(--dim); font-size: 13px; text-align: ce
         <div class="left">
         <button class="more" id="bMore" aria-label="Plus d'options" aria-expanded="false" aria-controls="drawer">⋯</button>
         <a class="logo" href="../" aria-label="Klip Agency, accueil">
-          <svg width="16" height="28" viewBox="0 0 72 124" aria-hidden="true"><rect x="5" y="5" width="62" height="114" rx="14" fill="none" stroke="currentColor" stroke-width="10"/><path d="M28 46 L50 62 L28 78 Z" fill="#FFE14D" stroke="#FFE14D" stroke-width="6" stroke-linejoin="round"/></svg>
           <span><b style="font-size:19px">klip</b><small>AGENCY</small></span>
         </a>
         </div>
