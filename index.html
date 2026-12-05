@@ -70,7 +70,11 @@ nav .logo svg, nav .logo b { transition: all .5s cubic-bezier(.2,.8,.2,1); }
 nav.scrolled .bar { max-width: 920px; padding: 8px 8px 8px 18px; background: rgba(10,10,14,.82); box-shadow: 0 14px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(255,225,77,.08); }
 nav.scrolled .logo b { font-size: 19px; } nav.scrolled .logo svg { width: 16px; height: 28px; }
 nav.scrolled .navlinks .btn { padding: 10px 14px; }
-.logo b { font: 400 25px/1 var(--display); letter-spacing: -.03em; }
+.logo b { font: 400 30px/1 var(--display); letter-spacing: -.03em; }
+.logo b { position: relative; display: inline-block; color: transparent; }
+.logo b::before, .logo b::after { content: 'klip'; position: absolute; left: 0; top: 0; color: var(--text, #fff); }
+.logo b::before { clip-path: polygon(-5% -20%, 105% -20%, 105% 38%, -5% 62%); }
+.logo b::after { clip-path: polygon(-5% 69%, 105% 45%, 105% 140%, -5% 140%); transform: translate(.06em, .03em); }
 .logo small { display: block; font: 800 8px/1 var(--body); letter-spacing: .32em; color: var(--y); margin-top: 3px; }
 .navlinks { display: flex; align-items: center; gap: 4px; }
 .navlinks a.lk { padding: 10px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font: 600 14px/1 var(--body); }
@@ -360,7 +364,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: cent
   <div class="wrap">
     <div class="bar">
       <a class="logo" href="#top" aria-label="Klip Agency, accueil">
-        <svg width="20" height="34" viewBox="0 0 72 124" aria-hidden="true"><rect x="5" y="5" width="62" height="114" rx="14" fill="none" stroke="currentColor" stroke-width="10"/><path d="M28 46 L50 62 L28 78 Z" fill="#FFE14D" stroke="#FFE14D" stroke-width="6" stroke-linejoin="round"/></svg>
         <span><b>klip</b><small>AGENCY</small></span>
       </a>
       <div class="navlinks">
