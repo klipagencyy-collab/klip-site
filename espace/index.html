@@ -374,7 +374,7 @@ footer { margin: 80px 0 30px; color: var(--dim); font-size: 13px; text-align: ce
           <textarea id="dLinks" rows="1" aria-label="Liens TikTok, un par ligne" placeholder="Liens TikTok, un par ligne" style="min-height:56px;resize:vertical"></textarea>
           <button class="btn btn-solid" id="bDep">Déposer</button>
         </div>
-        <p class="msg" id="mDep">0,70 € par clip validé, plus un bonus aux vues.</p>
+        <p class="msg" id="mDep">1 € par clip validé, plus un bonus aux vues.</p>
       </form>
     </section>
 
@@ -493,7 +493,7 @@ var SB_URL = 'https://uinkjgbisypgrtnojuyo.supabase.co';
 var SB_KEY = 'sb_publishable_M8nkSG-QmQhdfJZIKbxNGg_NKCUZrYX';
 var DEMO = /[?&]demo/.test(location.search), DEMO_CLIP = /demo=clip/.test(location.search);
 var DEMO_FULL = /demo=(plein|clip|commun)/.test(location.search), DEMO_COMMUN = /demo=commun/.test(location.search);
-var SITE = 'https://klipagencyy-collab.github.io/klip-site/espace/', PRICE = 0.7;
+var SITE = 'https://klipagencyy-collab.github.io/klip-site/espace/', PRICE = 1;
 var $ = function (id) { return document.getElementById(id); };
 var sb = (!DEMO && window.supabase) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 var state = { me: null, creator: null, view: 'creator', clips: [], stats: [], transfers: [], sort: 'views', chan: null, creators: [], names: {} };
@@ -554,7 +554,7 @@ function render() {
   if (state.view === 'clipper') {
     var val = cl.filter(function (c) { return c.status === 'valide'; }).length, wait = cl.filter(function (c) { return c.status === 'en_attente'; }).length;
     $('kAvgL').textContent = 'Gains estimés'; countTo($('kAvg'), gains(cl), eur);
-    $('kAvgS').textContent = val + ' clip' + (val > 1 ? 's' : '') + ' validé' + (val > 1 ? 's' : '') + ' × 0,70 € + bonus';
+    $('kAvgS').textContent = val + ' clip' + (val > 1 ? 's' : '') + ' validé' + (val > 1 ? 's' : '') + ' × 1 € + bonus';
     $('kLikesL').textContent = 'Vues moyennes par clip'; countTo($('kLikes'), cl.length ? Math.round(tot / cl.length) : 0);
     $('kEng').textContent = likes ? fmt(likes) + ' j\u2019aime au total' : '\u00a0';
     $('kClipsL').textContent = 'Clips déposés'; countTo($('kClips'), cl.length, function (n) { return String(n); });
