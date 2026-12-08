@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://klipagencyy-collab.github.io/klip-site/sitemap.xml
